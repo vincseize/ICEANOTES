@@ -6,12 +6,17 @@ avec incrément de version dans `config/app.json` (`app_version`).
 **Règle de versionning : incréments par dixièmes** — v0.7 → v0.71 → v0.72 → … (pas de v0.8 directement).
 Branche Git alignée : V0.71, V0.72, …
 
-## Version en cours : v0.71 (branche V0.71) — prochaine : v0.72
+## Version en cours : v0.72 (branche V0.72) — prochaine : v0.73
 
 ## À faire
 
 - [ ] Recommandations audit : HSTS/HTTPS en prod, rate limiting IP, tokens CSRF par formulaire
 - [ ] Vérifier traductions fr/en/es complètes après chaque évolution de l'interface
+
+## Fait en v0.72
+
+- [x] Sélecteur de langue : vrais drapeaux SVG locaux (`assets/icons/flags/fr|gb|es.svg`) dans `includes/header.php` et `login.php` (les emojis 🇫🇷 ne rendent pas sur Windows)
+- [x] Traductions : 3 clés manquantes ajoutées en fr/en/es (`cannot_deactivate_admin`, `cannot_delete_admin`, `cannot_delete_superviseur`) ; check complet 131 clés × 3 langues, 0 manquante
 
 ## Fait en v0.71
 

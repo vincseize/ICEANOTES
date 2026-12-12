@@ -1,7 +1,7 @@
 # Audit de sécurité — ICEANOTES
 
 *Audit statique du code : injection SQL, XSS, CSRF, authentification/sessions, fichiers sensibles,
-configuration serveur. Périmètre : **v0.6**, audit ré-exécuté le **2026-12-12**.*
+configuration serveur. Périmètre : **v0.72**, audit ré-exécuté le **2026-12-12**.*
 
 ## Synthèse
 

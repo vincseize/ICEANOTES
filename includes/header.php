@@ -34,9 +34,9 @@ function navClass(string $file, string $current): string {
 $lang = currentLang();
 
 $flags = [
-    'fr' => ['🇫🇷', 'Français', 'FR'],
-    'en' => ['🇬🇧', 'English',  'EN'],
-    'es' => ['🇪🇸', 'Español',  'ES'],
+    'fr' => ['fr', 'Français', 'FR'],
+    'en' => ['gb', 'English',  'EN'],
+    'es' => ['es', 'Español',  'ES'],
 ];
 $currentFlag = $flags[$lang] ?? $flags['fr'];
 
@@ -191,7 +191,7 @@ if (isLoggedIn()) {
                 <div class="relative" id="langDropdownWrapper">
                     <button type="button" id="langDropdownBtn" onclick="toggleLangDropdown()"
                             class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 rounded-lg border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition">
-                        <span class="text-lg leading-none"><?= $currentFlag[0] ?></span>
+                        <img src="<?= e(basePath()) ?>/assets/icons/flags/<?= $currentFlag[0] ?>.svg" alt="<?= $currentFlag[2] ?>" class="h-4 w-6 rounded-[3px] object-cover shadow-sm">
                         <span class="hidden sm:inline text-xs font-semibold text-gray-700"><?= $currentFlag[2] ?></span>
                         <svg xmlns="http://www.w3.org/2000/svg" class="hidden sm:block h-3 w-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
@@ -199,14 +199,14 @@ if (isLoggedIn()) {
                     </button>
 
                     <div id="langDropdownMenu" class="hidden absolute right-0 mt-2 w-40 bg-white rounded-xl shadow-lg border border-gray-200 py-1 z-50">
-                        <?php foreach ($flags as $code => [$emoji, $label, $short]): ?>
+                        <?php foreach ($flags as $code => [$flagFile, $label, $short]): ?>
                             <?php
                             $url = '?' . http_build_query(array_merge($_GET, ['lang' => $code]));
                             $isActive = ($lang === $code);
                             ?>
                             <a href="<?= e($url) ?>" class="flex items-center gap-3 px-3 py-2 text-sm transition
                                       <?= $isActive ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-gray-700 hover:bg-gray-50' ?>">
-                                <span class="text-lg leading-none"><?= $emoji ?></span>
+                                <img src="<?= e(basePath()) ?>/assets/icons/flags/<?= $flagFile ?>.svg" alt="<?= $short ?>" class="h-4 w-6 rounded-[3px] object-cover shadow-sm">
                                 <span class="flex-1"><?= e($label) ?></span>
                                 <?php if ($isActive): ?>
                                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">

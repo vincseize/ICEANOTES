@@ -182,10 +182,10 @@ $lang     = currentLang();
                 <!-- Sélecteur de langue -->
                 <div class="mt-6 text-center">
                     <form method="GET" class="inline-flex gap-1 text-xs text-slate-400">
-                        <?php foreach (['fr'=>'FR', 'en'=>'EN', 'es'=>'ES'] as $code => $lbl): ?>
-                            <button type="submit" name="lang" value="<?= $code ?>"
-                                    class="px-2 py-1 rounded hover:bg-slate-200 transition <?= $lang === $code ? 'font-bold text-primary' : '' ?>">
-                                <?= $lbl ?>
+                        <?php foreach (['fr'=>['fr','FR'], 'en'=>['gb','EN'], 'es'=>['es','ES']] as $code => [$flagFile, $lbl]): ?>
+                            <button type="submit" name="lang" value="<?= $code ?>" title="<?= $lbl ?>"
+                                    class="px-2 py-1 rounded hover:bg-slate-200 transition <?= $lang === $code ? 'ring-2 ring-primary' : '' ?>">
+                                <img src="<?= e(basePath()) ?>/assets/icons/flags/<?= $flagFile ?>.svg" alt="<?= $lbl ?>" class="h-4 w-6 rounded-[3px] object-cover shadow-sm inline-block">
                             </button>
                         <?php endforeach; ?>
                     </form>

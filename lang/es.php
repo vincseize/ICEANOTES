@@ -159,4 +159,7 @@ return [
     'ok_delete'         => 'Eliminado.',
     'ok_toggle'         => 'Estado actualizado.',
     'error_generic'     => 'Se produjo un error.',
+    'cannot_deactivate_admin'   => 'No se puede desactivar un administrador.',
+    'cannot_delete_admin'       => 'No se puede eliminar un administrador.',
+    'cannot_delete_superviseur' => 'No se puede eliminar un supervisor.',
 ];

@@ -1,0 +1,11 @@
+{
+    "host": "vinc.kinneri.com",
+    "port": 21,
+    "ssl": true,
+    "user": "…login…",
+    "pass": "…mot de passe…",
+    "passive": true,
+    "remote_root": "/ITINARY-R",
+    "chmod_dir": "755",
+    "chmod_file": "644"
+}

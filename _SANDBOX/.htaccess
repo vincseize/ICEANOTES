@@ -1,2 +1,9 @@
-# _SANDBOX/.htaccess
+# _SANDBOX/.htaccess — outils de dev, jamais servis en web
 Options -Indexes
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

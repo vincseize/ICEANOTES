@@ -1,0 +1,14 @@
+# .htaccess — ICEANOTES
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Fichiers cachés (.git, .htaccess, .env, ...)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Dossiers sensibles : blocage par CHEMIN (indépendant du sous-dossier d'installation).
+# database/ n'est jamais déployé avec son propre .htaccess (exclu du FTP) → bloqué ici.
+RedirectMatch 403 "(^|/)database/"
+RedirectMatch 403 "(^|/)_SANDBOX/"
+RedirectMatch 403 "(^|/)install/_DEPLOY/"

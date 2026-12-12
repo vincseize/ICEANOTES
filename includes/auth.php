@@ -10,6 +10,7 @@ if (session_status() === PHP_SESSION_NONE) {
         'path'     => '/',
         'httponly' => true,
         'samesite' => 'Lax',
+        'secure'   => !empty($_SERVER['HTTPS']),
     ]);
     session_start();
 }
@@ -37,6 +38,7 @@ function tryRememberLogin(): void
     $_SESSION['user_type']     = $user['type_label'];
     $_SESSION['last_activity'] = time();
     $_SESSION['remember']      = true;
+    session_regenerate_id(true);
 }
 tryRememberLogin();
 

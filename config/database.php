@@ -8,7 +8,7 @@ define('DB_PATH',   DB_DIR . '/iceanotes.sqlite');
 // --- App meta ---
 $__appJson = json_decode(file_get_contents(BASE_PATH . '/config/app.json'), true) ?: [];
 define('APP_NAME',    $__appJson['name']       ?? 'ICEANOTES');
-define('APP_VERSION', $__appJson['version']    ?? 'v0.0');
+define('APP_VERSION', $__appJson['app_version'] ?? 'v0.0');
 define('APP_YEAR',    $__appJson['year_start'] ?? 2025);
 
 function getDB(): PDO

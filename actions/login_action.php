@@ -14,8 +14,19 @@ if (session_status() === PHP_SESSION_NONE) {
         'path'     => '/',
         'httponly' => true,
         'samesite' => 'Lax',
+        'secure'   => !empty($_SERVER['HTTPS']),
     ]);
     session_start();
+}
+
+// --- Throttle : 5 tentatives / 15 min (par session) ---
+$_SESSION['login_attempts'] = array_values(array_filter(
+    $_SESSION['login_attempts'] ?? [],
+    fn($t) => $t > time() - 900
+));
+if (count($_SESSION['login_attempts']) >= 5) {
+    header('Location: /ICEANOTES/login.php?error=' . urlencode('Trop de tentatives, réessayez dans 15 minutes.'));
+    exit;
 }
 
 // --- Récupération ---
@@ -39,6 +50,7 @@ $user = $stmt->fetch();
 
 // --- Vérification ---
 if (!$user || !verifyPassword($password, $user['password'])) {
+    $_SESSION['login_attempts'][] = time();
     header('Location: /ICEANOTES/login.php?error=' . urlencode('Identifiants invalides'));
     exit;
 }
@@ -56,6 +68,8 @@ if (needsRehash($user['password'])) {
 }
 
 // --- Session ---
+session_regenerate_id(true);
+unset($_SESSION['login_attempts']);
 $_SESSION['user_id']       = (int)$user['id'];
 $_SESSION['user_email']    = $user['email'];
 $_SESSION['user_type']     = $user['type_label'];
@@ -82,12 +96,14 @@ if ($remember) {
         'path'     => '/',
         'httponly' => true,
         'samesite' => 'Lax',
+        'secure'   => !empty($_SERVER['HTTPS']),
     ]);
     setcookie('remember_email', $email, [
         'expires'  => $expiresTs,
         'path'     => '/',
         'httponly' => true,
         'samesite' => 'Lax',
+        'secure'   => !empty($_SERVER['HTTPS']),
     ]);
 } else {
     // Nettoie un éventuel token existant

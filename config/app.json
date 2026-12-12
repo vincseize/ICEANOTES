@@ -1,5 +1,6 @@
 {
     "name": "ICEANOTES",
-    "version": "v0.6",
-    "year_start": 2026
+    "app_version": "v0.7",
+    "year_start": 2026,
+    "github_url": "https://github.com/vincseize/ICEANOTES"
 }

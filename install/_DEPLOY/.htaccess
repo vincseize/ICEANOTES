@@ -1,0 +1,13 @@
+# install/_DEPLOY/ — outil de déploiement : interdit au web, sauf panel.php en local
+# (panel.php vérifie lui aussi l'IP 127.0.0.1 / ::1 en PHP — double verrou)
+
+<FilesMatch "\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "^panel\.php$">
+    <RequireAny>
+        Require ip 127.0.0.1
+        Require ip ::1
+    </RequireAny>
+</FilesMatch>

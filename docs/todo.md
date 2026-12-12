@@ -1,19 +1,24 @@
 # TODO — ICEANOTES
 
 Suivi des tâches, bug fixes et milestones. Check à chaque cycle cppDEP (commit → pull → push → deploy),
-avec incrément de version (+0.1) dans `config/app.json` (`app_version`).
+avec incrément de version dans `config/app.json` (`app_version`).
 
-## Version en cours : v0.7 (branche V0.7)
+**Règle de versionning : incréments par dixièmes** — v0.7 → v0.71 → v0.72 → … (pas de v0.8 directement).
+Branche Git alignée : V0.71, V0.72, …
+
+## Version en cours : v0.71 (branche V0.71) — prochaine : v0.72
 
 ## À faire
 
-- [ ] `config/urls.json` : centraliser les URLs local / prod (`local`, `remote`, `public: "auto"`) — remote connu : `http://vinc.kinneri.com/ICEANOTES/`
-- [ ] `manifest.json` : chemins en dur `/ICEANOTES/...` → générer depuis la config avec URL auto
-- [ ] `includes/footer.php` : afficher le lien GitHub (`github_url` de `config/app.json`)
-- [ ] `install/README.md` : remplacer les références ITINARY-R par ICEANOTES (URLs, chemins)
-- [ ] `install/AGENTS.md` : adapter la checklist à ICEANOTES (références ITINARY-R restantes)
 - [ ] Recommandations audit : HSTS/HTTPS en prod, rate limiting IP, tokens CSRF par formulaire
 - [ ] Vérifier traductions fr/en/es complètes après chaque évolution de l'interface
+
+## Fait en v0.71
+
+- [x] `config/urls.json` : URLs local/prod centralisées (`public: "auto"`)
+- [x] `manifest.php` généré depuis `config/app.json` + `basePath()` (zéro chemin en dur) ; `manifest.json` supprimé
+- [x] `includes/footer.php` : version (`APP_VERSION`) + lien GitHub (`github_url`)
+- [x] `install/README.md` + `install/AGENTS.md` : réécrits pour ICEANOTES (plus de références ITINARY-R)
 
 ## Fait récemment
 

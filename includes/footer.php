@@ -2,7 +2,10 @@
 </main>
 
 <footer class="text-center text-xs text-gray-400 py-4 border-t border-gray-200 bg-white shrink-0">
-    ICEANOTES — 2025 - <?= date('Y') ?>
+    <?= e(APP_NAME) ?> <?= e(APP_VERSION) ?> — <?= e(APP_YEAR) ?>-<?= date('Y') ?>
+    <?php if (APP_GITHUB_URL !== ''): ?>
+        · <a class="hover:text-blue-600 transition-colors" href="<?= e(APP_GITHUB_URL) ?>" target="_blank" rel="noopener">GitHub</a>
+    <?php endif; ?>
 </footer>
 
 <script>

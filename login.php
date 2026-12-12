@@ -18,8 +18,8 @@ $lang     = currentLang();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= e(t('login_title')) ?> — <?= e(APP_NAME) ?></title>
-    <link rel="icon" type="image/svg+xml" href="/ICEANOTES/assets/icons/favicon.svg">
-    <link rel="manifest" href="/ICEANOTES/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="<?= e(basePath()) ?>/assets/icons/favicon.svg">
+    <link rel="manifest" href="<?= e(basePath()) ?>/manifest.php">
     <meta name="theme-color" content="#039BE5">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>

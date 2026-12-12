@@ -10,6 +10,26 @@ $__appJson = json_decode(file_get_contents(BASE_PATH . '/config/app.json'), true
 define('APP_NAME',    $__appJson['name']       ?? 'ICEANOTES');
 define('APP_VERSION', $__appJson['app_version'] ?? 'v0.0');
 define('APP_YEAR',    $__appJson['year_start'] ?? 2025);
+define('APP_GITHUB_URL', $__appJson['github_url'] ?? '');
+
+/** Sous-dossier d'installation (ex: /ICEANOTES), '' si l'app est à la racine du serveur web. */
+function basePath(): string
+{
+    $docRoot = rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT'] ?? ''), '/');
+    $baseFs  = str_replace('\\', '/', BASE_PATH);
+    if ($docRoot !== '' && str_starts_with($baseFs, $docRoot)) {
+        return rtrim(substr($baseFs, strlen($docRoot)), '/');
+    }
+    return '';
+}
+
+/** URL absolue de base de l'app (schéma + hôte de la requête + sous-dossier) — zéro chemin en dur. */
+function baseUrl(): string
+{
+    $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
+    $host  = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    return ($https ? 'https' : 'http') . '://' . $host . basePath();
+}
 
 function getDB(): PDO
 {

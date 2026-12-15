@@ -17,10 +17,10 @@ if (!in_array($ip, ['127.0.0.1', '::1'], true)) {
     exit('<h1 style="font-family:sans-serif">403 — Panel déploy disponible en local uniquement.</h1>');
 }
 
-// Racine et bootstrap de l'app (session, config, langue, helpers t()/e())
+// Racine et config de l'app (helpers t()/e(), constantes APP_NAME/APP_VERSION)
 $ROOT = str_replace('\\', '/', dirname(__DIR__, 2));
 $ROOT = realpath($ROOT) ?: $ROOT;
-require $ROOT . '/bootstrap.php';
+require $ROOT . '/config/database.php';
 
 $cfgFile    = __DIR__ . '/config.json';
 $example    = __DIR__ . '/config.example.json';
@@ -36,7 +36,7 @@ $cfg = array_intersect_key(
     array_merge($defaults, $sessionCfg, $isPost ? [] : deploy_load_config()),
     array_flip(['host', 'port', 'ssl', 'user', 'pass', 'passive', 'remote_root'])
 );
-foreach (['port' => 21, 'ssl' => true, 'passive' => true, 'remote_root' => '/ITINARY-R'] as $k => $v) {
+foreach (['port' => 21, 'ssl' => true, 'passive' => true, 'remote_root' => '/ICEANOTES'] as $k => $v) {
     $cfg[$k] = $cfg[$k] ?? ($defaults[$k] ?? $v);
 }
 
@@ -57,7 +57,7 @@ if ($isPost) {
         'user'        => trim((string) ($_POST['user'] ?? '')),
         'pass'        => (string) ($_POST['pass'] ?? ''),
         'passive'     => !empty($_POST['passive']),
-        'remote_root' => '/' . trim((string) ($_POST['remote_root'] ?? '/ITINARY-R'), '/'),
+        'remote_root' => '/' . trim((string) ($_POST['remote_root'] ?? '/ICEANOTES'), '/'),
     ];
     $_SESSION['deploy_cfg'] = $cfg;   // en mémoire tant que le navigateur reste ouvert
 
@@ -79,7 +79,7 @@ $deployNow = $isPost && $formErr === '';
 @set_time_limit(0);
 if ($deployNow) { ignore_user_abort(false); }
 
-$pageTitle = t('site.deploy') . ' (FTP) - ' . $config['app_name'];
+$pageTitle = 'Déploiement FTP - ' . APP_NAME;
 require $ROOT . '/includes/header.php';
 ?>
 <style>
@@ -132,9 +132,8 @@ require $ROOT . '/includes/header.php';
     .is-run .dflp pre{flex:1 1 auto;min-height:0;max-height:none;margin:.25rem 0 0;}
 </style>
 <main class="main dflp-main<?= $deployNow ? ' is-run' : '' ?>">
-    <?php require_once $ROOT . '/includes/admin_tabs.php'; admin_tabs('/ITINARY-R/admin_9720045/deploy.php');   // onglet « Déploiement » actif (bleu) sur le panel FTP ?>
     <div class="panel dflp-frame">
-        <h1><?= e(t('site.deploy')) ?> — FTP</h1>
+        <h1>Déploiement FTP</h1>
         <p class="sub" style="color:#94a3b8;font-size:.85rem;margin:.25rem 0 1rem;">
             Transfert du code uniquement <strong>(jamais <code>db/</code> ni <code>storage/</code>)</strong>
             vers <code><?= htmlspecialchars((string) $cfg['host']) ?></code> · accès 127.0.0.1 uniquement.
@@ -228,7 +227,7 @@ require $ROOT . '/includes/header.php';
                         <div><label>Port</label><input type="number" name="port" value="<?= (int) ($cfg['port'] ?? 21) ?>"></div>
                     </div>
                     <div class="row">
-                        <div><label>Dossier distant</label><input type="text" name="remote_root" value="<?= htmlspecialchars((string) ($cfg['remote_root'] ?? '/ITINARY-R')) ?>"></div>
+                        <div><label>Dossier distant</label><input type="text" name="remote_root" value="<?= htmlspecialchars((string) ($cfg['remote_root'] ?? '/ICEANOTES')) ?>"></div>
                         <div>
                             <label>&nbsp;</label>
                             <label class="chk"><input type="checkbox" name="ssl" <?= !empty($cfg['ssl']) ? 'checked' : '' ?>> FTPS (si dispo)</label>

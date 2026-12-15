@@ -10,7 +10,7 @@
 //
 // Identifiants : install/_DEPLOY/config.json (copie de config.example.json, non versionné ;
 // config.php legacy accepté aussi).
-// Version graphique : http://127.0.0.1/ITINARY-R/install/_DEPLOY/panel.php (localhost uniquement).
+// Version graphique : http://127.0.0.1/ICEANOTES/install/_DEPLOY/panel.php (localhost uniquement).
 
 if (PHP_SAPI !== 'cli') { exit("CLI uniquement.\n"); }
 require __DIR__ . '/ftp_lib.php';
@@ -23,9 +23,9 @@ $LIST  = array_key_exists('list', $options);
 if (isset($options['help'])) { usage(); exit(0); }
 function usage(): void {
     echo <<<TXT
-Déploiement FTP ITINARY-R (code uniquement, jamais db/ ni storage/)
+Déploiement FTP ICEANOTES (code uniquement, jamais database/ ni _SANDBOX/ ni _DEPLOY/)
   php install/_DEPLOY/ftp.php [--list] [--dry-run] [--force] [--prune] [--seed]
-  Panel web (localhost) : /ITINARY-R/install/_DEPLOY/panel.php
+  Panel web (localhost) : /ICEANOTES/install/_DEPLOY/panel.php
 
 TXT;
 }

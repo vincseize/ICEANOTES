@@ -42,10 +42,6 @@ function deploy_load_config(): array {
 /** Un chemin contient-il un dossier exclu (db, storage, _SANDBOX, .git…) ? */
 function deploy_in_excluded_dir(string $relPath): bool {
     $segs = explode('/', strtolower(str_replace('\\', '/', $relPath)));
-    // Sites web des clients (includes/website.php) : aujourd'hui dans websites/<slug>/.
-    // Regex conservée pour les anciens dossiers <nomclient>_<6 caractères> encore à la racine
-    // du serveur (migration manuelle via FTP : déplacer vers websites/, puis nettoyer la racine).
-    if (isset($segs[0]) && preg_match('/^[a-z0-9-]{1,20}_[a-z0-9]{6}$/', $segs[0])) { return true; }
     foreach ($segs as $seg) {
         if (in_array($seg, DEPLOY_EXCLUDE_DIRS, true)) { return true; }
     }
@@ -124,7 +120,7 @@ function deploy_connect(array $cfg) {
 }
 
 /** Liste exhaustive des fichiers distants, cwd = racine → [relPath => size|false]
- *  NB : clés = chemin relatif complet (admin_9720045/index.php), pas le nom seul.
+ *  NB : clés = chemin relatif complet, pas le nom de fichier seul.
  *  $onDir = function(string $dir, int $totalFichiers) : void — appelée à CHAQUE
  *  dossier exploré pour donner de la vie pendant le scan (1 requête / fichier). */
 function deploy_remote_files($conn, string $prefix = '', ?callable $onDir = null): array {
@@ -249,7 +245,6 @@ function deploy_run(array $cfg, array $opts, callable $log): array {
             // config/app.json : vérifié par le contenu même à taille égale —
             // changer de version (V0.9.85 → V0.9.88) ne change pas la longueur (piège classique).
             if ($rel !== 'config/app.json') { continue; }
-            if (!function_exists('deploy_compare_content')) { require __DIR__ . '/sync_lib.php'; }
             if (deploy_compare_content($conn, $remoteRoot . '/' . $rel, $ROOT . '/' . $rel) !== 'diff') { continue; }
         }
 
@@ -301,7 +296,7 @@ function deploy_run(array $cfg, array $opts, callable $log): array {
     if (!$dry) {
         $urls = json_decode((string) @file_get_contents($ROOT . '/config/urls.json'), true) ?: [];
         $base = rtrim((string) ($urls['remote'] ?? '')) ?: ('http://' . $cfg['host'] . $remoteRoot);
-        foreach (['db/itinary.sqlite' => false, '_SANDBOX/arbo.bat' => false, 'manifest.php' => true] as $p => $want200) {
+        foreach (['database/iceanotes.sqlite' => false, '_SANDBOX/arbo.bat' => false, 'manifest.php' => true] as $p => $want200) {
             $ctx = stream_context_create(['http' => ['timeout' => 10, 'ignore_errors' => true]]);
             @file_get_contents($base . '/' . $p, false, $ctx);
             preg_match('~HTTP/\S+\s+(\d+)~i', implode('', $http_response_header ?? []), $mm);
@@ -315,4 +310,31 @@ function deploy_run(array $cfg, array $opts, callable $log): array {
     $log('=== Terminé : ' . $res['up'] . ' transfert(s)' . ($prune ? ', ' . $res['del'] . ' suppression(s)' : '')
        . ($res['errors'] ? ', ERREURS : ' . count($res['errors']) : '') . ' ===');
     return $res;
+}
+
+/** Contenu d'un fichier distant (chaîne) ou null si illisible. */
+function deploy_remote_read($conn, string $remotePath): ?string {
+    $tmp = fopen('php://temp', 'w+b');
+    if (!$tmp) { return null; }
+    $ok = @ftp_fget($conn, $tmp, $remotePath, FTP_BINARY, 0);
+    $data = null;
+    if ($ok) { rewind($tmp); $data = (string) stream_get_contents($tmp); }
+    fclose($tmp);
+    return $data;
+}
+
+/** Empreintes d'un contenu : [brute, normalisée (fins de ligne CRLF → LF)]. */
+function deploy_hashes(string $data): array {
+    return [md5($data), md5(str_replace("\r\n", "\n", $data))];
+}
+
+/** Compare le contenu local / distant : 'same' | 'eol' (fins de ligne seulement) | 'diff' | 'error'. */
+function deploy_compare_content($conn, string $remotePath, string $localPath): string {
+    $r = deploy_remote_read($conn, $remotePath);
+    $l = @file_get_contents($localPath);
+    if ($r === null || $l === false) { return 'error'; }
+    [$rh, $rn] = deploy_hashes($r);
+    [$lh, $ln] = deploy_hashes($l);
+    if ($rh === $lh) { return 'same'; }
+    return $rn === $ln ? 'eol' : 'diff';
 }

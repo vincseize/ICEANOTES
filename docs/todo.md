@@ -6,12 +6,23 @@ avec incrément de version dans `config/app.json` (`app_version`).
 **Règle de versionning : incréments par dixièmes** — v0.7 → v0.71 → v0.72 → … (pas de v0.8 directement).
 Branche Git alignée : V0.71, V0.72, …
 
-## Version en cours : v0.73 (branche V0.73) — prochaine : v0.74
+## Version en cours : v0.74 (branche V0.74) — prochaine : v0.75
 
 ## À faire
 
 - [ ] Recommandations audit : HSTS/HTTPS en prod, rate limiting IP, tokens CSRF par formulaire
 - [ ] Vérifier traductions fr/en/es complètes après chaque évolution de l'interface
+
+## Eventuellement (backlog)
+
+- [ ] `pages/ecoles.php` : bloc AJAX « reorder » mort — `UPDATE ecoles SET ??? = ?` (SQL invalide, jamais déclenché car pas de colonne `ordre` sur ecoles) → supprimer le bloc, ou ajouter une vraie colonne `ordre`
+- [ ] `pages/ecoles.php` : `t('ok_' . $_GET['ok'])` construit une clé de traduction depuis le GET → whitelister les valeurs (`add|edit|toggle|delete`)
+- [ ] `pages/ecoles.php` : emojis ✅ / ❌ / ✕ dans l'UI — même problème que les drapeaux (v0.72) : ne rendent pas sur Windows → remplacer par des icônes SVG/textes
+- [ ] Chemins en dur `/ICEANOTES/...` dans les pages (`redirect()`, `actionButtons()`, `resetLink()` dans `config/database.php`) → utiliser `basePath()` partout (règle « zéro chemin en dur » de v0.71)
+
+## Fait en v0.74
+
+- [x] Nettoyage de toutes les références ITINARY-R : outils `compte_import.php` / `compte_sync.php` / `sync_lib.php` supprimés (comparaison de contenu réintégrée dans `ftp_lib.php`), `manifest_*.json` + `tmp/` supprimés, vérif post-deploy FTP → `database/iceanotes.sqlite`, `panel.php` réparé (`config/database.php` au lieu de `bootstrap.php`, onglet `admin_tabs` supprimé, `remote_root` → `/ICEANOTES`), `ftp.php` / `config.example.json` / README `_DEPLOY` mis à jour
 
 ## Fait en v0.73
 

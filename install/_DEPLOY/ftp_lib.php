@@ -5,6 +5,7 @@
 const DEPLOY_EXCLUDE_DIRS = [   // tout en minuscules : comparaison sur un chemin lowerisé
     '.git', '.vibe', '.idea', '.vscode', 'nbproject',
     '_sandbox',      // outils CLI de dev — jamais servis
+    'unittests',    // ICEANOTES : tests PHPUnit — jamais en prod
     'db',            // base SQLite : jamais écrasée par FTP (droits 660/770 préservés)
     'database',      // ICEANOTES : dossier des bases/dumps SQLite — jamais déployé
     'storage',       // contenu clients + tuiles : pareil (770/775 préservés)

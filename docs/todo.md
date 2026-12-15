@@ -6,12 +6,19 @@ avec incrément de version dans `config/app.json` (`app_version`).
 **Règle de versionning : incréments par dixièmes** — v0.7 → v0.71 → v0.72 → … (pas de v0.8 directement).
 Branche Git alignée : V0.71, V0.72, …
 
-## Version en cours : v0.72 (branche V0.72) — prochaine : v0.73
+## Version en cours : v0.73 (branche V0.73) — prochaine : v0.74
 
 ## À faire
 
 - [ ] Recommandations audit : HSTS/HTTPS en prod, rate limiting IP, tokens CSRF par formulaire
 - [ ] Vérifier traductions fr/en/es complètes après chaque évolution de l'interface
+
+## Fait en v0.73
+
+- [x] `unitTests/` adapté à ICEANOTES (harnais copié d'ITINARY-R auparavant) : `tests/bootstrap.php` charge `config/database.php` + `testPdo()` (PDO sur copie temporaire de la base, jamais la vraie), tests `AppTest` / `TraductionsTest` / `BaseTest` / `SecuriteTest` (audit statique automatisé), suppressions des tests ITINARY-R (Geo/Mcp/RouteDescription/Themes), `phpunit.xml` + README réécrits — **21 tests, 583 assertions, OK**
+- [x] `unitTests` exclu du déploiement FTP (`DEPLOY_EXCLUDE_DIRS` dans `install/_DEPLOY/ftp_lib.php`) + `unitTests/.phpunit.cache/` ajouté au `.gitignore`
+- [x] Check sécurité 2026-12-15 : scan statique OK (aucune sortie brute de superglobale, SQL 100 % statique hors `_SANDBOX`, pas d'exécution de code, `.htaccess` « deny all » en place), audit re-daté v0.73
+- [x] `_SANDBOX/arbo.txt` régénéré (arbo.bat en CLI bloque sur le garde-fou login — régénéré via le même moteur `arbo.php`)
 
 ## Fait en v0.72
 

@@ -11,6 +11,7 @@ install/_DEPLOY/manifest_*.json
 
 # Sorties générées
 _SANDBOX/arbo.txt
+unitTests/.phpunit.cache/
 
 # Logs
 *.log
